@@ -6,7 +6,7 @@ Direct loading lets your host open an opposite-bitness VST2 plugin from its orig
 
 Every release has a developer kit, `VST2Bridge-DevKit-r<N>.zip`, with these files: `x86_host/` (`vst2bridge-x86.dll`, `vst2bridge-host64.exe`) and `x64_host/` (`vst2bridge-x64.dll`, `vst2bridge-host32.exe`). The low-level details are in [How the bridge works](technical.md#direct-loading-on-windows).
 
-Your host chooses the bridge directory. Keep the helper beside the bridge DLL. Falcosoft BASS_VST specifically looks in a `VST2Bridge` subfolder beside `bass_vst.dll`.
+Your host chooses the bridge directory. Keep the helper beside the bridge DLL. When you copy the files somewhere else, always copy the helper exe together with the bridge DLL: the bridge looks for it only in its own folder. If it is missing, loading fails with a null return from `VSTPluginMain` / `VST2BridgeCreate*`, so a host or a standalone wrapper such as SAVIHost shows only its generic load error. The reason (`vst2bridge-host64.exe not found next to the bridge`) is written to `%TEMP%\vst2bridge.log`. Falcosoft BASS_VST specifically looks in a `VST2Bridge` subfolder beside `bass_vst.dll`.
 
 | Host | Plugin | DLL loaded by the host | EXE started by the DLL |
 |---|---|---|---|
